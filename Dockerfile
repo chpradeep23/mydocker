@@ -47,7 +47,9 @@ RUN pip install --upgrade pip \
 
 # Install Oh My Zsh (non-interactive)
 RUN RUNZSH=no CHSH=no KEEP_ZSHRC=yes \
-    sh -c "$(wget https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh -O -)"
+    sh -c "$(wget -qO- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+#RUN RUNZSH=no CHSH=no KEEP_ZSHRC=yes \
+#    sh -c "$(wget https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh -O -)"
 
 SHELL ["/bin/zsh", "-c"]
 ENTRYPOINT ["/bin/zsh"]
